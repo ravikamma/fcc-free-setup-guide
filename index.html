@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Claude Desktop &amp; Code Setup Guide (FCC)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --amber: #d29922;
+      --code-bg: #0b0f14;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(88, 166, 255, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+    h2 {
+      margin-top: 2.25rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.35rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin: 1.25rem 0;
+    }
+    .callout.green { border-left-color: var(--green); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    pre {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1rem;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    p code, li code, td code {
+      background: rgba(110, 118, 129, 0.2);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.93rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">Community Setup Guide</span>
+      <h1>Free Claude Desktop &amp; Code Setup with <code>free-claude-code</code></h1>
+      <p class="muted">
+        Run Claude Desktop on macOS using free-tier AI APIs, Claude tier routing, and a 6-model automatic fallback chain via
+        <a href="https://github.com/Alishahryar1/free-claude-code" target="_blank" rel="noopener">Alishahryar1/free-claude-code</a>.
+      </p>
+    </header>
+
+    <div class="callout">
+      <strong>What works &amp; what doesn't:</strong>
+      Consumer <strong>Claude Free</strong> (<code>claude.ai</code>) and <strong>Google AI Pro</strong> subscriptions cannot be used as API backends in FCC. Instead, FCC connects your local <strong>Claude Desktop</strong> app to free-tier developer APIs (NVIDIA NIM, Google AI Studio, Cerebras, Mistral, OpenRouter, Groq, SambaNova).
+    </div>
+
+    <h2>1. Install &amp; Start FCC (macOS)</h2>
+    <p>Using an existing <code>uv</code> installation (<code>~/.local/bin/uv</code>):</p>
+    <pre><code>uv tool install --python 3.14.10 git+https://github.com/Alishahryar1/free-claude-code.git
+fcc-server</code></pre>
+    <p>Open the local Admin UI at <code>http://127.0.0.1:8082/admin</code>.</p>
+
+    <h2>2. Best Free Providers for High Tokens &amp; Large Context</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Provider</th>
+          <th>Strength</th>
+          <th>Credential</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>NVIDIA NIM</strong></td>
+          <td>Strong frontier reasoning &amp; tool calling</td>
+          <td><code>NVIDIA_NIM_API_KEY</code></td>
+        </tr>
+        <tr>
+          <td><strong>Google AI Studio</strong></td>
+          <td>1M+ token context windows</td>
+          <td><code>GEMINI_API_KEY</code></td>
+        </tr>
+        <tr>
+          <td><strong>Cerebras</strong></td>
+          <td>Fast inference &amp; generous daily free tokens</td>
+          <td><code>CEREBRAS_API_KEY</code></td>
+        </tr>
+        <tr>
+          <td><strong>Mistral</strong></td>
+          <td>128k–256k context coding models</td>
+          <td><code>MISTRAL_API_KEY</code></td>
+        </tr>
+        <tr>
+          <td><strong>OpenRouter</strong></td>
+          <td>Dynamic <code>openrouter/free</code> model pool</td>
+          <td><code>OPENROUTER_API_KEY</code></td>
+        </tr>
+        <tr>
+          <td><strong>Groq &amp; SambaNova</strong></td>
+          <td>High-speed overflow fallbacks</td>
+          <td><code>GROQ_API_KEY</code>, <code>SAMBANOVA_API_KEY</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Tier-Based Routing &amp; 6-Model Fallback Chain</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Default &amp; Opus</h3>
+        <p><code>nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b</code> for complex reasoning.</p>
+      </div>
+      <div class="card">
+        <h3>Sonnet &amp; Fable</h3>
+        <p><code>gemini/models/gemini-2.5-flash</code> for 1M+ context &amp; balanced agent work.</p>
+      </div>
+      <div class="card">
+        <h3>Haiku</h3>
+        <p><code>cerebras/gpt-oss-120b</code> for fast, high-quota lightweight turns.</p>
+      </div>
+    </div>
+    <p>Ordered <code>MODEL_FALLBACKS</code> chain:</p>
+    <pre><code>gemini/models/gemini-2.5-flash
+  -&gt; cerebras/gpt-oss-120b
+  -&gt; mistral/codestral-latest
+  -&gt; open_router/openrouter/free
+  -&gt; groq/openai/gpt-oss-120b
+  -&gt; sambanova/GLM-5.3</code></pre>
+
+    <h2>4. Connect Claude Desktop</h2>
+    <ol>
+      <li>Fully quit <strong>Claude Desktop</strong> (<code>Cmd + Q</code>).</li>
+      <li>In <code>http://127.0.0.1:8082/admin</code>, open <strong>Integrations → Claude Desktop</strong> and click <strong>Connect</strong>.</li>
+      <li>Reopen <strong>Claude Desktop</strong> and select your FCC model from the model picker.</li>
+    </ol>
+
+    <div class="callout green">
+      <strong>Tip:</strong> Keep <code>fcc-server</code> (or <code>fcc-desktop</code>) running while using Claude Desktop. Click <strong>Disconnect</strong> in Integrations whenever you want to restore normal <code>claude.ai</code> sign-in.
+    </div>
+
+    <h2>5. Troubleshooting Notes</h2>
+    <ul>
+      <li><strong>Cloudflare Workers AI (HTTP 403):</strong> Ensure your token has <em>Account → Workers AI → Read &amp; Edit</em> permissions and that <code>CLOUDFLARE_ACCOUNT_ID</code> is set.</li>
+      <li><strong>GitHub Copilot:</strong> Requires <code>copilot</code> CLI <code>v1.0.83</code> on <code>PATH</code> and an active GitHub Copilot Free/Pro entitlement on your GitHub account.</li>
+    </ul>
+
+    <footer>
+      Built as a standalone community guide for <a href="https://github.com/Alishahryar1/free-claude-code" target="_blank" rel="noopener">free-claude-code</a>. Never commit real API keys or account secrets.
+    </footer>
+  </main>
+</body>
+</html>
